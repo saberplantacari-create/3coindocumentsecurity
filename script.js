@@ -1,0 +1,4 @@
+document.querySelectorAll('.drop-trigger').forEach(btn=>btn.addEventListener('click',()=>{const parent=btn.closest('.dropdown');const open=parent.classList.toggle('open');btn.setAttribute('aria-expanded',String(open));}));
+const mobile=document.querySelector('.mobile-menu');const nav=document.querySelector('.nav');mobile?.addEventListener('click',()=>{const open=nav.classList.toggle('open');mobile.setAttribute('aria-expanded',String(open));});
+document.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+document.getElementById('copy-key')?.addEventListener('click',async e=>{const key=document.getElementById('public-key').textContent.trim();const btn=e.currentTarget;try{await navigator.clipboard.writeText(key);btn.textContent='Copied ✓';}catch{btn.textContent='Select key to copy';}setTimeout(()=>btn.textContent='Copy key',2200);});
